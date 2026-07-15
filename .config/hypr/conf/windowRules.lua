@@ -40,7 +40,7 @@ hl.window_rule({
     class = "^(vlc)$",
     title = "(o|O)pen",
   },
-  
+
   min_size = { 1200, 800 },
   center = true,
 })
@@ -51,7 +51,7 @@ hl.window_rule({
   match = {
     initial_class = "^(wechat)$",
   },
-  
+
   float = true,
   no_blur = true,
   border_size = 0,
@@ -64,7 +64,7 @@ hl.window_rule({
   match = {
     class = "^(QQ)$",
   },
-  
+
   float = true,
   size = { 1200, 800 },
   center = true,
@@ -75,12 +75,22 @@ hl.window_rule({
   name = "brave-login",
   match = {
     class = "^(brave-browser)$",
-    title = ".*((S|s)ign\\s?in|log\\s?in).*",
+    title = ".*((S|s)ign\\s?(I|i)n)|((L|l)og\\s?in).*",
   },
-  
+
   float = true,
   min_size = { 400, 600 },
   center = true,
+})
+
+-- Fix Brave scrolling
+hl.window_rule({
+  name = "brave-scroll-factor",
+  match = {
+    class = "^(brave-browser)$",
+  },
+
+  scroll_touchpad = 0.2,
 })
 
 -- Telegram on workspace 1
@@ -92,7 +102,7 @@ hl.window_rule({
     float = true,
     initial_title = "^(Telegram).*",
   },
-  
+
   float = true,
   min_size = { 410, 580 },
   max_size = { 430, 800 },
@@ -105,7 +115,7 @@ hl.window_rule({
     class = "^(org\\.telegram\\.desktop)$",
     title = ".*Media viewer.*",
   },
-  
+
   float = true,
 })
 
@@ -115,7 +125,7 @@ hl.window_rule({
   match = {
     initial_class = "^(org\\.pulseaudio\\.pavucontrol)$",
   },
-  
+
   float = true,
   min_size = { 500, 800 },
   max_size = { 800, 1000 },
@@ -127,7 +137,7 @@ hl.window_rule({
   match = {
     initial_class = "^(blueman-manager)$",
   },
-  
+
   float = true,
   min_size = { 200, 600 },
   max_size = { 600, 800 },
@@ -139,7 +149,7 @@ hl.window_rule({
   match = {
     title = "^(Quick Access — 1Password)$",
   },
-  
+
   dim_around = true,
   stay_focused = true,
 })
@@ -150,7 +160,7 @@ hl.window_rule({
   match = {
     class = "^(kitty-tmp)$",
   },
-  
+
   float = true,
   center = true,
   dim_around = true,
