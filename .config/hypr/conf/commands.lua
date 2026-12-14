@@ -1,7 +1,7 @@
 local terminal = "kitty"
 local filemanager = "dolphin"
 local menu = "ulauncher-toggle"
-local lock = "1password --lock & loginctl lock-session"
+local lock = "1password --lock && loginctl lock-session"
 local browser = "brave"
 
 local M = {

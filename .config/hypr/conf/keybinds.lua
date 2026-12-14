@@ -1,41 +1,41 @@
 local commands = require("conf.commands")
 
 local vimMotions = {
-  H = "l",
-  L = "r",
-  K = "u",
-  J = "d"
+	H = "l",
+	L = "r",
+	K = "u",
+	J = "d",
 }
 
 --- Return a key def with main mod
 ---@param ... string
 ---@return string
 function m(...)
-  local result = commands.mainMod
-  local s = {...}
+	local result = commands.mainMod
+	local s = { ... }
 
-  for _, v in pairs(s) do
-    result = result .. " + " .. v
-  end
-  return result
+	for _, v in pairs(s) do
+		result = result .. " + " .. v
+	end
+	return result
 end
 
 --- Return a key def with main mod + SHIFT
 ---@param ... string
 ---@return string
 function ms(...)
-  return m("SHIFT", ...)
+	return m("SHIFT", ...)
 end
 
 -- session
 hl.bind(ms("E"), hl.dsp.exec_cmd("uwsm stop"))
 -- lock
-hl.bind(m("ALT", "L"), function ()
-  hl.exec_cmd(commands.lock)
-  hl.timer(function ()
-    hl.dispatch(hl.dsp.dpms({ action = "disable" }))
-  end, { timeout = 1500, type = "oneshot" })
-end)
+hl.bind(m("ALT", "L"), function()
+	hl.exec_cmd(commands.lock)
+	hl.timer(function()
+		hl.dispatch(hl.dsp.dpms({ action = "toggle" }))
+	end, { timeout = 1500, type = "oneshot" })
+end, { locked = true })
 
 -- apps
 hl.bind(m("Return"), hl.dsp.exec_cmd(commands.terminal))
@@ -54,12 +54,12 @@ hl.bind(m("TAB"), hl.dsp.window.cycle_next())
 
 -- moving focus
 for key, direction in pairs(vimMotions) do
-  hl.bind(m(key), hl.dsp.focus({ direction = direction }))
+	hl.bind(m(key), hl.dsp.focus({ direction = direction }))
 end
 
 -- moving windows
 for key, direction in pairs(vimMotions) do
-  hl.bind(ms(key), hl.dsp.window.move({ direction = direction }))
+	hl.bind(ms(key), hl.dsp.window.move({ direction = direction }))
 end
 
 -- fullscreen
@@ -74,12 +74,12 @@ hl.bind(m("mouse:273"), hl.dsp.window.resize(), { mouse = true })
 --#region workspaces
 -- moving focus
 for i = 1, 10, 1 do
-hl.bind(m(tostring(i % 10)), hl.dsp.focus({ workspace = i }))
+	hl.bind(m(tostring(i % 10)), hl.dsp.focus({ workspace = i }))
 end
 
 -- moving windows
 for i = 1, 10, 1 do
-hl.bind(ms(tostring(i % 10)), hl.dsp.window.move({ workspace = i }))
+	hl.bind(ms(tostring(i % 10)), hl.dsp.window.move({ workspace = i }))
 end
 
 -- special workspaces

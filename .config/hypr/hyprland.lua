@@ -2,8 +2,8 @@
 -- ### MONITORS ###
 -- ################
 
--- hl.monitor({ output = "eDP-1", mode = "2256x1504@60", position = "0x0", scale = "1.57" })
-hl.monitor({ output = "eDP-1", mode = "2256x1504@60", position = "0x0", scale = "1.175" })
+hl.monitor({ output = "eDP-1", mode = "2256x1504@60", position = "0x0", scale = "1.57" })
+-- hl.monitor({ output = "eDP-1", mode = "2256x1504@60", position = "0x0", scale = "1.175" })
 
 -- hl.monitor({ output = "DP-2", mode = "2560x1440@165", position = "0x0", scale = "1" })
 -- main monitor

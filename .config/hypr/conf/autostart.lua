@@ -9,7 +9,8 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("solaar --window=hide")
   hl.exec_cmd("XDG_MENU_PREFIX=arch- kbuildsycoca6")
   hl.exec_cmd("/usr/lib/pam_kwallet_init")
-  hl.exec_cmd("hypridle")
+  -- Manage by uwsm
+  -- hl.exec_cmd("hypridle")
   hl.exec_cmd("clash-verge")
 
   hl.exec_cmd("mpd")

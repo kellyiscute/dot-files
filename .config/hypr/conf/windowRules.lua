@@ -166,3 +166,13 @@ hl.window_rule({
   dim_around = true,
   size = { 600, 400 },
 })
+
+hl.window_rule({
+  name = "Floating Clash",
+  match = {
+    class = "clash-verge",
+  },
+
+  float = true,
+  center = true,
+})

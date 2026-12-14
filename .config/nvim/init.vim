@@ -140,3 +140,5 @@ lua << EOF
     pattern = { [".*/hypr/.*%.conf"] = "hyprlang" },
   })
 EOF
+
+au BufWritePre *.ts lua vim.lsp.buf.format { filter = function(c) return c.name ~= "ts_ls" end  }
