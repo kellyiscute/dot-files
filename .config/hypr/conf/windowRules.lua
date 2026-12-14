@@ -1,73 +1,73 @@
 -- Disable blur and shadow for popups
 hl.window_rule({
-  match = {
-    class = "^()$",
-  },
-  no_blur = true,
-  no_shadow = true,
+	match = {
+		class = "^()$",
+	},
+	no_blur = true,
+	no_shadow = true,
 })
 
 hl.window_rule({
-  name = "ulauncher-main",
-  match = {
-    class = "^(ulauncher)$",
-    title = "^(Ulauncher - Application Launcher)$",
-  },
+	name = "ulauncher-main",
+	match = {
+		class = "^(ulauncher)$",
+		title = "^(Ulauncher - Application Launcher)$",
+	},
 
-  border_size = 0,
-  no_shadow = true,
-  no_blur = true,
-  dim_around = true,
-  stay_focused = true,
+	border_size = 0,
+	no_shadow = true,
+	no_blur = true,
+	dim_around = true,
+	stay_focused = true,
 })
 
 hl.window_rule({
-  name = "ulauncher-prefs",
-  match = {
-    class = "^(ulauncher)$",
-    title = "^(Ulauncher Preferences)$",
-  },
+	name = "ulauncher-prefs",
+	match = {
+		class = "^(ulauncher)$",
+		title = "^(Ulauncher Preferences)$",
+	},
 
-  float = true,
-  no_blur = true,
-  no_shadow = true,
-  border_size = 0,
+	float = true,
+	no_blur = true,
+	no_shadow = true,
+	border_size = 0,
 })
 
 hl.window_rule({
-  name = "vlc-open",
-  match = {
-    class = "^(vlc)$",
-    title = "(o|O)pen",
-  },
+	name = "vlc-open",
+	match = {
+		class = "^(vlc)$",
+		title = "(o|O)pen",
+	},
 
-  min_size = { 1200, 800 },
-  center = true,
+	min_size = { 1200, 800 },
+	center = true,
 })
 
 -- WeChat
 hl.window_rule({
-  name = "wechat-window",
-  match = {
-    initial_class = "^(wechat)$",
-  },
+	name = "wechat-window",
+	match = {
+		initial_class = "^(wechat)$",
+	},
 
-  float = true,
-  no_blur = true,
-  border_size = 0,
-  decorate = false,
+	float = true,
+	no_blur = true,
+	border_size = 0,
+	decorate = false,
 })
 
 -- QQ
 hl.window_rule({
-  name = "qq-window",
-  match = {
-    class = "^(QQ)$",
-  },
+	name = "qq-window",
+	match = {
+		class = "^(QQ)$",
+	},
 
-  float = true,
-  size = { 1200, 800 },
-  center = true,
+	float = true,
+	size = { 1200, 800 },
+	center = true,
 })
 
 -- Brave login windows
@@ -133,14 +133,14 @@ hl.window_rule({
 
 -- Blueman Manager
 hl.window_rule({
-  name = "blueman-window",
-  match = {
-    initial_class = "^(blueman-manager)$",
-  },
+	name = "blueman-window",
+	match = {
+		initial_class = "^(blueman-manager)$",
+	},
 
-  float = true,
-  min_size = { 200, 600 },
-  max_size = { 600, 800 },
+	float = true,
+	min_size = { 200, 600 },
+	max_size = { 600, 800 },
 })
 
 -- 1Password quick access
@@ -156,15 +156,30 @@ hl.window_rule({
 
 -- kitty-tmp
 hl.window_rule({
-  name = "kitty-tmp",
+	name = "kitty-tmp",
+	match = {
+		class = "^(kitty-tmp)$",
+	},
+
+	float = true,
+	center = true,
+	dim_around = true,
+	size = { 600, 400 },
+})
+
+hl.window_rule({match = {class = ".*" }, suppress_event = "maximize"})
+
+-- Blender file view
+hl.window_rule({
+	name = "Blender File View",
   match = {
-    class = "^(kitty-tmp)$",
+    title = "Blender File View",
   },
 
   float = true,
   center = true,
   dim_around = true,
-  size = { 600, 400 },
+	min_size = { 1024, 800 },
 })
 
 hl.window_rule({
